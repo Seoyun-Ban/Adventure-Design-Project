@@ -152,10 +152,10 @@ export function GlossaryText({ segments }: { segments: GlossarySegment[] }) {
             aria-label={`${segment.text}, 뜻 보기`}
             onClick={(event) => glossary.open(segment.entry!, event.currentTarget)}
           >
-            {segment.text}
+            {segment.bold ? <strong>{segment.text}</strong> : segment.text}
           </button>
         ) : (
-          segment.text
+          segment.bold ? <strong key={index}>{segment.text}</strong> : segment.text
         ),
       )}
     </>

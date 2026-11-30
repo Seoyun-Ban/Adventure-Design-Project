@@ -32,6 +32,7 @@ git push
 | 바꾸고 싶은 것 | 고칠 파일 |
 | --- | --- |
 | 학습 글, 퀴즈 문제 | `src/data/contents.ts`, `src/data/quizBank.ts`, `src/data/facts.ts` |
+| 학습 글의 핵심 굵게 표시 | `src/data/learningHighlights.ts` (소개 및 자세히 읽기 문단별 목록) |
 | 영상 장면 대사·인물 | `src/data/figures.ts` |
 | 배지 | `src/data/badges.ts` |
 | 지도 장소 추가/위치 | `src/data/places.ts` (+ `contents.ts`에 같은 id로 콘텐츠 추가) |
@@ -116,6 +117,7 @@ git push
 - 학습 글·'알고 있었나요?'·'외우기 한 줄'에서 그 낱말이 **처음 나오는 곳에만** 점선 밑줄이 그어지고, 누르면 낱말 바로 아래에 "낱말(한자) - 풀이" 말풍선이 뜹니다 (화면 아래쪽이면 위쪽에, 가장자리면 안쪽으로 밀어 화면 밖으로 안 나감. 바깥을 누르거나 스크롤하거나 Esc로 닫기, 키보드 Tab·Enter 가능).
 - 퀴즈는 **문제 글에만** 적용합니다. 보기와 정답 설명은 답을 알려줄 수 있어서 제외입니다. 상상 대화 장면은 누르면 다음 대사로 넘어가서 적용하지 않습니다.
 - 낱말 일부에는 밑줄이 그어지지 않습니다 (근정전 안의 '정전', 활시위 안의 '시위' 등). 낱말 앞에 한글이 붙어 있거나, 뒤에 조사가 아닌 한글이 붙어 있으면 다른 낱말로 봅니다 (`src/lib/glossary.ts`). 낱말을 더한 뒤에는 `npm test`로 확인하세요.
+- 핵심 굵게 표시는 학습 원문(`src/data/contents.ts`)을 고치지 않고 `src/data/learningHighlights.ts`의 난이도·문단별 후보로 관리합니다. 소개와 자세히 읽기 문단의 실제 문구만 등록하고, `src/data/glossary.ts`의 풀이 낱말은 후보에서 제외합니다. 목록을 바꾸면 `npm test`로 원문 일치와 낱말 풀이 조각 병합을 확인하세요.
 - 보스전 기록은 `progress.bossLog`(`hooks/useProgress.ts`)에 저장되고, 기록 화면은 `BossScreen`의 `BossLogCard`입니다. 팀 기록만 보여 주는 것이 규칙이라 개인별 승률은 넣지 않습니다.
 - 대결·보스전 진행 중 나가기 막기: `lib/leaveGuard.ts`의 `useLeaveGuard`를 진행 중인 화면이 부르고(탭 메뉴는 `BottomTabs`, 뒤로가기는 history 한 칸을 쌓아 처리), 확인 창은 `LeaveConfirm`입니다. 새 게임 화면에도 같은 방식으로 붙일 수 있습니다.
 - 학습 아카이브는 `progress.history`(학습 완료·퀴즈 통과마다 한 줄, 최대 500줄)에서 그립니다. 장소별 상태(`records`)는 지도 발자국·퀴즈 목록용으로 따로 둡니다. 대결·보스전 중 근처 알림을 미루는 표시는 `lib/gameBusy.ts`입니다.

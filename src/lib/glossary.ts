@@ -2,7 +2,7 @@
 // 화면 코드와 분리한 순수 함수라서 scripts/glossary.test.mjs가 그대로 검사한다.
 import { GLOSSARY, type GlossaryEntry } from '../data/glossary.ts'
 
-export type GlossarySegment = { text: string; entry?: GlossaryEntry }
+export type GlossarySegment = { text: string; entry?: GlossaryEntry; bold?: boolean }
 
 const HANGUL = /[가-힣]/
 

@@ -8,8 +8,10 @@ import { PhotoGroup, PhotoViewer, photosOf, usePhotoViewer } from '../components
 import { GlossaryProvider, GlossaryText } from '../components/GlossaryText'
 import { PlaceItems } from '../components/PlaceItems'
 import { annotate } from '../lib/glossary'
+import { applyLearningHighlights } from '../lib/learningHighlights'
 import { layoutPhotos } from '../lib/photoLayout'
 import { getContent } from '../data/contents'
+import { learningHighlights } from '../data/learningHighlights'
 import type { AvatarLook, Difficulty, Equipped, Place } from '../types'
 
 // 역사 학습 화면: 장소별 콘텐츠를 data/contents.ts에서 불러온다
@@ -43,7 +45,14 @@ export function LearnScreen({
   const text = content.body[difficulty]
   // 낱말 풀이: 화면에 나오는 순서(첫 문단 → 알고 있었나요? → 자세히 읽기 → 외우기 한 줄)대로 넣어, 낱말이 처음 나오는 곳에만 밑줄
   const paragraphs = text.detail.split('\n')
-  const glossed = annotate([text.intro, content.didYouKnow, ...paragraphs, content.remember])
+  const sourceTexts = [text.intro, content.didYouKnow, ...paragraphs, content.remember]
+  const glossarySegments = annotate(sourceTexts)
+  const highlights = learningHighlights[place.id][difficulty]
+  const glossed = glossarySegments.map((segments, index) => {
+    const candidates =
+      index === 0 ? highlights.intro : index >= 2 && index < paragraphs.length + 2 ? highlights.detail[index - 2] : []
+    return applyLearningHighlights(sourceTexts[index], segments, candidates ?? [])
+  })
   // 사진은 사람이 고르지 않고 문단 사이에 고르게 자동 배치 (사진이 없으면 글만)
   const photoSlots = layoutPhotos(photosOf(place.id), paragraphs.length)
   const [viewing, setViewing] = usePhotoViewer()
