@@ -24,10 +24,11 @@ import { setFaceStyle } from './lib/faceCrop'
 import { generateQuiz, QUIZ_COUNT, type GeneratedQuiz } from './lib/quizGenerator'
 import { rankUpMessage } from './lib/league'
 import { Tutorial } from './components/Tutorial'
+import { InitialDifficultyPicker } from './components/InitialDifficultyPicker'
 import { acceptBoot, bootScreen, clearResume, patchResume } from './lib/resume'
 import { TutorialProvider, useTutorialController } from './hooks/useTutorial'
 import { TUTORIAL_PLACE, tutorialEnabled } from './data/tutorial'
-import type { Difficulty, HistoryItem, Place, Screen, SocialProvider, Tab } from './types'
+import type { Difficulty, Equipped, HistoryItem, Place, Screen, SocialProvider, Tab } from './types'
 
 /** 장소 퀴즈 한 번 (통과하면 그 장소의 퀴즈 완료) */
 type QuizSession = {
@@ -104,6 +105,13 @@ export default function App() {
     completedIds,
     equipped: progress.equipped,
   })
+  const [tutorialEquipPreview, setTutorialEquipPreview] = useState<Equipped | null>(null)
+
+  // 도움말 튜토리얼에서 착용 과정을 보여 주되, 실제 장착 정보는 바꾸지 않는다.
+  useEffect(() => {
+    if (tutorial.replaying) setTutorialEquipPreview((current) => current ?? progress.equipped)
+    else setTutorialEquipPreview(null)
+  }, [tutorial.replaying, progress.equipped])
 
   // 전에 '위치 켜기'를 골랐으면 앱을 열 때 바로 위치를 받기 시작한다
   useEffect(() => {
@@ -264,12 +272,14 @@ export default function App() {
   }
 
   function finishQuiz(passed: boolean) {
-    // 퀴즈로 처음 학습을 마친 경우에도 아이템 카드를 보여준다
-    const items = quiz ? newItemsFor(quiz.place) : []
-    if (items.length > 0) setReward({ items, index: 0, then: 'home' })
-    if (quiz) {
-      if (passed) completeQuiz(quiz.place.id)
-      else completeLearning(quiz.place.id)
+    if (!tutorial.replaying) {
+      // 퀴즈로 처음 학습을 마친 경우에도 아이템 카드를 보여준다
+      const items = quiz ? newItemsFor(quiz.place) : []
+      if (items.length > 0) setReward({ items, index: 0, then: 'home' })
+      if (quiz) {
+        if (passed) completeQuiz(quiz.place.id)
+        else completeLearning(quiz.place.id)
+      }
     }
     setScreen('home')
   }
@@ -389,10 +399,16 @@ export default function App() {
             />
           )}
           {screen === 'home' && (
-            <HomeScreen
+            !progress.difficultySelected && !progress.tutorialStep && !tutorial.active ? (
+              <InitialDifficultyPicker
+                initial={progress.defaultDifficulty}
+                onComplete={(defaultDifficulty) => update({ defaultDifficulty, difficultySelected: true })}
+              />
+            ) : <HomeScreen
               key={homeKey}
               initialTab={homeTab}
               store={store}
+              equippedOverride={tutorialEquipPreview ?? undefined}
               location={{ ...myLocation, position: here, status: pretendSpotNow ? 'on' : myLocation.status }}
               pretendId={pretendId}
               onPretend={setPretendId}
@@ -411,6 +427,15 @@ export default function App() {
                 setScreen('login')
               }}
               onNotice={showToast}
+              onReplaySkip={(tab) => {
+                patchResume({ screen: 'home', tab, page: 'main', onboarding: undefined })
+                setHomeTab(tab)
+                setHomeKey((key) => key + 1)
+                setQuiz(null)
+                setReward(null)
+                setShowComplete(false)
+                setScreen('home')
+              }}
             />
           )}
           {screen === 'learn' && (
@@ -430,9 +455,11 @@ export default function App() {
               onBack={() => setScreen('home')}
               onComplete={(difficulty) => {
                 setLearnDifficulty(difficulty)
-                const items = newItemsFor(selectedPlace)
-                completeLearning(selectedPlace.id)
-                addHistory({ kind: 'learn', placeId: selectedPlace.id, difficulty })
+                const items = tutorial.replaying ? [] : newItemsFor(selectedPlace)
+                if (!tutorial.replaying) {
+                  completeLearning(selectedPlace.id)
+                  addHistory({ kind: 'learn', placeId: selectedPlace.id, difficulty })
+                }
                 // 처음 학습을 마쳤으면 아이템 카드 → 발자국 획득 창, 아니면 바로 발자국 획득 창
                 if (items.length > 0) setReward({ items, index: 0, then: 'complete' })
                 else setShowComplete(true)
@@ -447,10 +474,11 @@ export default function App() {
               load={quiz.load}
               avatar={{ ...progress.look, equipped: progress.equipped }}
               xp={progress.xp}
-              onXp={addXp}
+              onXp={tutorial.replaying ? () => {} : addXp}
               onBack={() => setScreen(quiz.from === 'learn' && findPlace(quiz.place.id) ? 'learn' : 'home')}
               onDone={finishQuiz}
               onRound={(passed, score, total) => {
+                if (tutorial.replaying) return
                 // 퀴즈를 통과할 때마다 한 줄 (학습 줄이 없는 장소면 학습 줄도 함께)
                 if (!passed) return
                 if (
@@ -475,7 +503,9 @@ export default function App() {
             total={reward.items.length}
             onWear={() => {
               const item = reward.items[reward.index]
-              equip(item.category, item.id)
+              if (tutorial.replaying)
+                setTutorialEquipPreview((current) => ({ ...(current ?? progress.equipped), [item.category]: item.id }))
+              else equip(item.category, item.id)
               nextReward(true)
             }}
             onLater={() => nextReward(false)}

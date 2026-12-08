@@ -25,9 +25,27 @@ export type TutorialApi = {
   signal: (name: string) => void
   /** 끝내기 */
   finish: () => void
+  /** 도움말에서 진행 저장 없이 처음 단계부터 다시 보기 */
+  replay: () => void
+  /** 현재 실행이 도움말에서 시작한 다시 보기인지 */
+  replaying: boolean
+  /** 도움말 재보기에서 건너뛰기 버튼을 눌렀을 때 호출할 복귀 동작 등록 */
+  registerReplaySkip: (handler: (() => void) | null) => void
+  /** 도움말 재보기만 즉시 종료 */
+  skipReplay: () => void
 }
 
-const idle: TutorialApi = { active: false, beat: null, advance() {}, signal() {}, finish() {} }
+const idle: TutorialApi = {
+  active: false,
+  beat: null,
+  advance() {},
+  signal() {},
+  finish() {},
+  replay() {},
+  replaying: false,
+  registerReplaySkip() {},
+  skipReplay() {},
+}
 const TutorialContext = createContext<TutorialApi>(idle)
 export const TutorialProvider = TutorialContext.Provider
 export const useTutorial = () => useContext(TutorialContext)
@@ -51,8 +69,18 @@ export function useTutorialController({
     startBeatIndex(group, latest.current.completedIds.includes(TUTORIAL_PLACE), worn(latest.current.equipped))
 
   const [index, setIndex] = useState(() => (step && tutorialEnabled() ? startAt(step) : -1))
+  const [replaying, setReplaying] = useState(false)
   const indexRef = useRef(index)
   indexRef.current = index
+  const replayingRef = useRef(replaying)
+  replayingRef.current = replaying
+  const replaySkipHandler = useRef<(() => void) | null>(null)
+
+  const replay = useCallback(() => {
+    indexRef.current = 0
+    setReplaying(true)
+    setIndex(0)
+  }, [])
 
   // 온보딩을 마쳐 묶음 번호가 생기면 시작한다
   useEffect(() => {
@@ -62,24 +90,36 @@ export function useTutorialController({
 
   // 기록이 처음으로 돌아가(처음부터 다시 시작하기·탈퇴) 묶음 번호가 사라지면 진행 중이던 것도 멈춘다
   useEffect(() => {
-    if (!step && indexRef.current >= 0) {
+    if (!step && !replaying && indexRef.current >= 0) {
       indexRef.current = -1
       setIndex(-1)
     }
-  }, [step])
+  }, [step, replaying])
 
   // 단계가 바뀌어 묶음이 달라지면 저장한다 (앱을 닫았다 열면 그 묶음에서 이어간다)
   const group = index >= 0 ? BEATS[index].group : undefined
   useEffect(() => {
-    if (group !== undefined && group !== step) latest.current.update({ tutorialStep: group })
+    if (!replaying && group !== undefined && group !== step) latest.current.update({ tutorialStep: group })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [group])
+  }, [group, replaying])
 
   const finish = useCallback(() => {
     indexRef.current = -1
     setIndex(-1)
-    latest.current.update({ tutorialStep: undefined })
+    if (!replayingRef.current) latest.current.update({ tutorialStep: undefined })
+    replaySkipHandler.current = null
+    setReplaying(false)
   }, [])
+
+  const registerReplaySkip = useCallback((handler: (() => void) | null) => {
+    replaySkipHandler.current = handler
+  }, [])
+
+  const skipReplay = useCallback(() => {
+    if (!replayingRef.current) return
+    replaySkipHandler.current?.()
+    finish()
+  }, [finish])
 
   const advance = useCallback(() => {
     const now = indexRef.current
@@ -100,5 +140,15 @@ export function useTutorialController({
     [advance],
   )
 
-  return { active: index >= 0, beat: index >= 0 ? BEATS[index] : null, advance, signal, finish }
+  return {
+    active: index >= 0,
+    beat: index >= 0 ? BEATS[index] : null,
+    advance,
+    signal,
+    finish,
+    replay,
+    replaying,
+    registerReplaySkip,
+    skipReplay,
+  }
 }

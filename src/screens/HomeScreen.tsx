@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { BottomTabs } from '../components/BottomTabs'
 import { NicknameSheet } from '../components/NicknameSheet'
 import { LocationIntro } from '../components/LocationIntro'
-import { AppTour } from '../components/AppTour'
 import { LocationPicker } from '../components/LocationPicker'
 import { MapScreen } from './MapScreen'
 import { StoryBookScreen } from './StoryBookScreen'
@@ -21,7 +20,6 @@ import type { useLocation } from '../hooks/useLocation'
 import { rankUpMessage } from '../lib/league'
 import { useTutorial } from '../hooks/useTutorial'
 import { clearBoot, patchResume, peekBoot } from '../lib/resume'
-import { tutorialEnabled } from '../data/tutorial'
 import type { Place, SubPage, Tab } from '../types'
 
 // 로그인 이후의 메인 화면: 하단 탭 4개 + 잠깐 여는 서브 화면
@@ -30,6 +28,7 @@ import type { Place, SubPage, Tab } from '../types'
 export function HomeScreen({
   initialTab = 'map',
   store,
+  equippedOverride,
   location,
   pretendId,
   onPretend,
@@ -42,10 +41,13 @@ export function HomeScreen({
   onLogin,
   onLogout,
   onNotice,
+  onReplaySkip,
 }: {
   /** 처음 보여줄 탭 (아이템을 바로 입어 보면 아바타 탭) */
   initialTab?: Tab
   store: ReturnType<typeof useProgress>
+  /** 도움말 튜토리얼에서만 쓰는 임시 착용 미리보기 */
+  equippedOverride?: ReturnType<typeof useProgress>['progress']['equipped']
   /** 실제 내 위치 (App에서 하나만 켠다) */
   location: ReturnType<typeof useLocation>
   /** 숨겨진 위치 고르기로 고른 장소 (없으면 실제 위치) */
@@ -64,6 +66,8 @@ export function HomeScreen({
   onLogout: () => void
   /** 화면 아래 안내 메시지 (토스트) */
   onNotice: (message: string) => void
+  /** 도움말 튜토리얼을 건너뛸 때 도움말을 열기 전의 탭으로 복귀 */
+  onReplaySkip: (tab: Tab) => void
 }) {
   const {
     progress,
@@ -96,9 +100,6 @@ export function HomeScreen({
   }
   // 닉네임 바꾸기 창: 내 정보 탭의 연필 버튼
   const [nicknameOpen, setNicknameOpen] = useState(false)
-  // 앱 소개 안내: 온보딩을 마치고 처음 지도에 오면 한 번, 도움말의 '앱 소개 다시 보기'로 언제든
-  // (처음 시작 체험(튜토리얼)이 켜져 있으면 그것이 대신하므로 자동으로는 띄우지 않는다)
-  const [tourOn, setTourOn] = useState(!progress.tourDone && !tutorialEnabled())
   // 튜토리얼 단계가 보여 달라는 탭으로 옮긴다
   const tutorial = useTutorial()
   const tutorialTab = tutorial.beat?.tab
@@ -109,11 +110,6 @@ export function HomeScreen({
       setTab(tutorialTab)
     }
   }, [tutorialTab, tutorialBeat])
-  function finishTour() {
-    setTourOn(false)
-    setTab('map')
-    if (!progress.tourDone) update({ tourDone: true })
-  }
   // 지도 제목을 5번 빠르게 누르면 여는 위치 고르기 창
   const [pickerOpen, setPickerOpen] = useState(false)
 
@@ -182,10 +178,12 @@ export function HomeScreen({
           inquiries={progress.inquiries}
           onSendInquiry={addInquiry}
           onBack={back}
-          onReplayTour={() => {
+          onReplayTutorial={() => {
+            const returnTab = tab
+            tutorial.registerReplaySkip(() => onReplaySkip(returnTab))
             setPage('main')
             setTab('map')
-            setTourOn(true)
+            tutorial.replay()
           }}
         />
       </main>
@@ -222,11 +220,8 @@ export function HomeScreen({
         />
       )}
       {/* 처음 지도에 들어오면 위치를 쓰는 이유를 먼저 설명하고, 그다음에 브라우저가 허용 여부를 묻는다 */}
-      {tourOn && (
-        <AppTour look={progress.look} nickname={progress.nickname} onTab={setTab} onFinish={finishTour} />
-      )}
       {/* 앱 소개가 끝난 뒤에 위치 설명 화면이 이어진다 */}
-      {tab === 'map' && !tourOn && !tutorial.active && !progress.locationChoice && (
+      {tab === 'map' && !tutorial.active && !progress.tutorialStep && !progress.locationChoice && (
         <LocationIntro onAllow={onLocationOn} onLater={onLocationLater} />
       )}
       {tab === 'book' && (
@@ -235,6 +230,7 @@ export function HomeScreen({
       {tab === 'avatar' && (
         <AvatarScreen
           {...avatar}
+          equipped={equippedOverride ?? avatar.equipped}
           completedIds={completedIds}
           xp={progress.xp}
           battle={progress.battle}

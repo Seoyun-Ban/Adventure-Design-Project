@@ -8,7 +8,7 @@ import { useTutorial } from '../hooks/useTutorial'
 import type { AvatarLook } from '../types'
 
 // 처음 시작 체험(튜토리얼)의 화면: 스포트라이트 + 내 아바타 말풍선.
-// 눌러야 할 곳만 밝게 비추고 나머지는 누를 수 없다(건너뛰기는 없음).
+// 눌러야 할 곳만 밝게 비춘다. 최초 실행에는 건너뛰기가 없고, 도움말 재보기에서만 건너뛸 수 있다.
 // 말풍선은 밝게 비춘 곳을 가리지 않는 자리에 뜨고, 자리가 모자라면 화면 맨 위·맨 아래의 한 줄 띠가 된다.
 // 비출 곳이 8초 넘게 나타나지 않으면(불러오기 실패 등) '안내 끝내기'가 나와 막히지 않게 한다.
 
@@ -25,7 +25,7 @@ export function Tutorial({
   nickname: string
   completedIds: string[]
 }) {
-  const { beat, advance, finish } = useTutorial()
+  const { beat, advance, finish, replaying, skipReplay } = useTutorial()
 
   // '눌러 보세요' 단계: 비춘 곳을 누르면 다음으로 (이 단계가 시작되기 전의 누름은 무시)
   const tapSelector = beat?.advance.kind === 'tap' ? beat.advance.selector : null
@@ -59,15 +59,22 @@ export function Tutorial({
       label="처음 시작 안내"
     >
       {(view) => (
-        <TutorialBubble
-          beat={beat}
-          body={body}
-          view={view}
-          look={look}
-          nickname={nickname}
-          onNext={advance}
-          onFinish={finish}
-        />
+        <>
+          {replaying && (
+            <button type="button" className="tour-skip" onClick={skipReplay}>
+              건너뛰기
+            </button>
+          )}
+          <TutorialBubble
+            beat={beat}
+            body={body}
+            view={view}
+            look={look}
+            nickname={nickname}
+            onNext={advance}
+            onFinish={finish}
+          />
+        </>
       )}
     </Spotlight>
   )

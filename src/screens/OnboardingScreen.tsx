@@ -10,7 +10,7 @@ import { clearBoot, patchResume, peekBoot } from '../lib/resume'
 import type { AvatarLook, Difficulty, Equipped } from '../types'
 
 // 처음 이용할 때 한 번 거치는 설정 화면
-// 1) 닉네임·성별·머리 모양  2) 얼굴 등록  3) 기본 학습 단계
+// 1) 닉네임·성별·머리 모양  2) 얼굴 등록 (학습 단계는 첫 체험 뒤에 고른다)
 
 /**
  * SVG 캐릭터용 체형·머리·피부색 선택을 보여줄지.
@@ -30,41 +30,40 @@ export function OnboardingScreen({
     nickname: string
     look: AvatarLook
     faceImage?: string
-    defaultDifficulty: Difficulty
   }) => void
 }) {
   // 페이지가 새로 불러와진 직후에는 하던 단계와 고른 내용을 되살린다 (lib/resume.ts)
   const [restored] = useState(() => peekBoot('onboarding'))
   useEffect(() => clearBoot('onboarding'), [])
-  const [step, setStep] = useState(restored?.step ?? 0)
+  // 이어하기 기록이 이전 버전의 난이도 단계(2)라면 얼굴 단계에서 마무리하도록 옮긴다.
+  const [step, setStep] = useState(Math.min(restored?.step ?? 0, 1))
   const [nickname, setNickname] = useState(restored?.nickname ?? initial.nickname)
   const [look, setLook] = useState<AvatarLook>(restored?.look ?? initial.look)
   const [faceImage, setFaceImage] = useState<string | undefined>(
     restored ? restored.faceImage : initial.faceImage,
   )
-  const [difficulty, setDifficulty] = useState<Difficulty>(restored?.difficulty ?? initial.defaultDifficulty)
+  // 예전 온보딩 이어하기 저장 모양을 유지한다. 실제 선택은 튜토리얼 뒤에 받는다.
+  const difficulty = restored?.difficulty ?? initial.defaultDifficulty
   // 하던 단계와 고른 내용을 적어 둔다
   useEffect(() => {
     patchResume({ onboarding: { step, nickname, look, faceImage, difficulty } })
   }, [step, nickname, look, faceImage, difficulty])
 
-  const titles = ['나만의 탐험가 만들기', '얼굴 등록하기', '학습 단계 고르기']
+  const titles = ['나만의 탐험가 만들기', '얼굴 등록하기']
   const subtitles = [
     '역사 여행을 함께할 아바타의 모습을 골라주세요.',
     '찍은 얼굴은 학습 영상 속 역사 현장에 함께 등장해요.',
-    '나중에 설정이나 학습 화면에서 언제든 바꿀 수 있어요.',
   ]
 
   function next() {
-    if (step < 2) setStep(step + 1)
-    else
-      onDone({ nickname: nickname.trim() || '작은 탐험가', look, faceImage, defaultDifficulty: difficulty })
+    if (step < 1) setStep(step + 1)
+    else onDone({ nickname: nickname.trim() || '작은 탐험가', look, faceImage })
   }
 
   return (
     <main className="screen onboarding-screen">
-      <div className="onboarding-steps" aria-label={`${step + 1} / 3 단계`}>
-        {[0, 1, 2].map((index) => (
+      <div className="onboarding-steps" aria-label={`${step + 1} / 2 단계`}>
+        {[0, 1].map((index) => (
           <span key={index} className={index <= step ? 'done' : ''} />
         ))}
       </div>
@@ -132,26 +131,6 @@ export function OnboardingScreen({
           <FacePhotoField faceImage={faceImage} onChange={setFaceImage} />
         </section>
       )}
-      {step === 2 && (
-        <section className="onboarding-panel">
-          {(['쉬움', '보통', '어려움'] as Difficulty[]).map((item) => (
-            <button
-              type="button"
-              key={item}
-              className={`level-card ${difficulty === item ? 'active' : ''}`}
-              onClick={() => setDifficulty(item)}
-            >
-              <strong>{item}</strong>
-              <span>
-                {item === '쉬움' && '짧은 문장과 쉬운 낱말로 읽어요. 초등학생에게 추천해요.'}
-                {item === '보통' && '중요한 연도와 인물을 함께 알아봐요.'}
-                {item === '어려움' && '배경과 의미까지 깊이 있게 읽어요.'}
-              </span>
-            </button>
-          ))}
-        </section>
-      )}
-
       <div className="onboarding-actions">
         {step > 0 && (
           <ActionButton variant="ghost" onClick={() => setStep(step - 1)}>
@@ -159,7 +138,7 @@ export function OnboardingScreen({
           </ActionButton>
         )}
         <ActionButton onClick={next}>
-          {step === 1 && !faceImage ? '건너뛰기' : step === 2 ? '탐험 시작하기' : '다음'}{' '}
+          {step === 1 ? '튜토리얼 시작하기' : '다음'}{' '}
           <Icon name="chevron" size={18} />
         </ActionButton>
       </div>

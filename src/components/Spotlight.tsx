@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 
 // 스포트라이트: 화면을 살짝 어둡게 하고 비출 곳만 밝게 보여주는 공통 부품.
-// - 앱 소개(AppTour): 화면 전체를 막는다(block).
 // - 튜토리얼(Tutorial): 어둡게만 하고(스크롤은 그대로), 비춘 곳 밖을 누르면 가드가 취소한다(guard).
 
 export type Spot = {

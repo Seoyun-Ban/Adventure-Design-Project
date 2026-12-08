@@ -84,7 +84,7 @@ const guide: HelpItem[] = [
     a: [
       '내 정보 탭에서 배지, 관심 장소, 학습 아카이브(지금까지 배운 기록), 도움말을 볼 수 있어요.',
       '내 정보 오른쪽 위의 톱니바퀴를 누르면 설정이 열려요. 기본 학습 단계와 알림을 바꿀 수 있어요.',
-      "처음에 해 본 경복궁 이야기 체험 뒤에도, 이 도움말 맨 위의 '앱 소개 다시 보기'로 화면 설명을 언제든 다시 볼 수 있어요. 다시 봐도 학습 기록은 더 쌓이지 않아요.",
+      "처음에 해 본 경복궁 이야기 체험 뒤에도, 이 도움말 맨 위의 '처음 시작 체험 다시 보기'를 눌러 같은 순서로 다시 해 볼 수 있어요. 다시 봐도 학습 기록은 바뀌지 않아요.",
       "설정의 '개인정보 고치기'에서 닉네임, 성별, 머리 모양, 얼굴 사진을 바꿀 수 있어요.",
       "같은 화면 아래 '계정 관리'에서 이메일과 비밀번호를 바꿀 수 있어요. 카카오·네이버·구글로 로그인했다면 그 회사에서 바꿔요.",
     ],
@@ -147,13 +147,13 @@ export function HelpScreen({
   inquiries,
   onSendInquiry,
   onBack,
-  onReplayTour,
+  onReplayTutorial,
 }: {
   inquiries: Inquiry[]
   onSendInquiry: (inquiry: Pick<Inquiry, 'kind' | 'title' | 'body'>) => void
   onBack: () => void
-  /** 앱 소개 안내 다시 보기 (지도로 가서 처음부터) */
-  onReplayTour: () => void
+  /** 최초 실행 튜토리얼을 진행 기록 없이 처음부터 다시 보기 */
+  onReplayTutorial: () => void
 }) {
   const [view, setView] = useState<'main' | 'write' | 'sent' | 'history'>('main')
   const toMain = () => setView('main')
@@ -232,13 +232,13 @@ export function HelpScreen({
   return (
     <section className="utility-screen help-screen">
       <SubpageHeader title="도움말" subtitle="궁금한 항목을 눌러 보세요" onBack={onBack} />
-      <button type="button" className="tour-replay" onClick={onReplayTour}>
+      <button type="button" className="tour-replay" onClick={onReplayTutorial}>
         <span>
           <Icon name="sparkle" size={20} />
         </span>
         <span>
-          <strong>앱 소개 다시 보기</strong>
-          <small>쓰는 법을 하나씩 알려 줘요</small>
+          <strong>처음 시작 체험 다시 보기</strong>
+          <small>처음과 같은 순서로 직접 해 봐요</small>
         </span>
         <Icon name="chevron" size={18} />
       </button>

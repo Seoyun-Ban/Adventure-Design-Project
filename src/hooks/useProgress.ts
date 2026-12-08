@@ -29,6 +29,8 @@ export type Progress = {
   /** 퀴즈로 모은 경험치. 레벨은 이 값으로 계산한다 (levelFor) */
   xp: number
   defaultDifficulty: Difficulty
+  /** 최초 튜토리얼 뒤 난이도를 선택했는지 (기존 사용자는 이미 선택한 것으로 간주) */
+  difficultySelected: boolean
   pushEnabled: boolean
   /** 위치 설명 화면에서 고른 것 (on: 위치 켜기, later: 나중에). 위치 자체는 저장하지 않는다 */
   locationChoice?: 'on' | 'later'
@@ -155,6 +157,7 @@ function demoProgress(): Progress {
     // 처음 시작할 때 Lv.2 (1→2레벨에 필요한 100 XP를 채운 상태, 다음 레벨까지 120 XP)
     xp: xpForLevel(2),
     defaultDifficulty: '보통',
+    difficultySelected: false,
     pushEnabled: true,
     favorites: ['bulguksa'],
     battle: { played: 0, wins: 0, recent: [] },
@@ -206,6 +209,7 @@ function load(): Progress {
       return {
         ...demo,
         ...parsed,
+        difficultySelected: parsed.difficultySelected ?? Boolean(parsed.onboarded),
         equipped,
         records,
         history,
