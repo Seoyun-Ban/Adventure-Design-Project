@@ -85,7 +85,7 @@ button {
 .eyebrow {
   margin: 0;
   color: var(--green-2);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -197,7 +197,7 @@ button {
 .login-intro {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale));
   line-height: 1.55;
 }
 .login-panel {
@@ -212,7 +212,7 @@ button {
 .panel-title {
   margin: 0 0 14px;
   text-align: center;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: 700;
 }
 /* 간편 로그인: 공식 원형 아이콘 3개를 같은 크기·간격으로 나란히 둔다.
@@ -245,7 +245,7 @@ button {
   gap: 12px;
   margin: 17px 0 15px;
   color: #95968d;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .divider::before,
 .divider::after {
@@ -261,7 +261,7 @@ button {
 .field > span {
   display: block;
   margin: 0 0 7px 2px;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 700;
   color: var(--ink-soft);
 }
@@ -273,7 +273,7 @@ button {
   padding: 0 14px;
   outline: none;
   background: rgba(255, 255, 255, 0.75);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
 }
 .field input:focus {
   border-color: var(--green-2);
@@ -289,7 +289,7 @@ button {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   color: var(--ink-soft);
   cursor: pointer;
 }
@@ -317,7 +317,7 @@ button {
   padding: 0;
   background: transparent;
   color: var(--green);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 700;
   cursor: pointer;
 }
@@ -325,7 +325,7 @@ button {
   margin: 15px 0 16px;
   text-align: center;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .signup-copy button {
   text-decoration: underline;
@@ -333,7 +333,7 @@ button {
 }
 .preview-button {
   min-height: 44px;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 
 /* 회원가입·비밀번호 찾기: 로그인 화면과 같은 배경·패널을 쓴다 */
@@ -361,12 +361,12 @@ button {
 .auth-head p {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .field-hint {
   display: block;
   margin: 6px 0 0 4px;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--text-scale));
   font-weight: 700;
 }
 .field-hint.ok {
@@ -389,7 +389,7 @@ button {
   outline: none;
   color: var(--ink);
   background: rgba(255, 255, 255, 0.75);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
 }
 .birth-row select:focus {
   border-color: var(--green-2);
@@ -405,14 +405,14 @@ button {
   display: block;
   margin-bottom: 3px;
   color: var(--green);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 .terms-summary ul {
   margin: 0;
   padding-left: 16px;
   list-style: disc;
   color: var(--ink);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   line-height: 1.6;
 }
 .terms-box {
@@ -427,7 +427,7 @@ button {
   margin-bottom: 8px;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 800;
 }
 .terms-item + .terms-item {
@@ -448,13 +448,13 @@ button {
   border-radius: 10px;
   color: var(--ink-soft);
   background: #f1ece0;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--text-scale));
   line-height: 1.6;
 }
 .auth-note {
   margin: 10px 0 0;
   color: var(--ink-soft);
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--text-scale));
   line-height: 1.55;
   text-align: center;
 }
@@ -473,7 +473,7 @@ button {
 }
 .auth-info p {
   margin: 0;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--text-scale));
   line-height: 1.6;
 }
 .auth-done {
@@ -484,12 +484,12 @@ button {
   margin: 14px 0 10px;
   font-family: 'Gowun Batang', serif;
   color: var(--green);
-  font-size: 24px;
+  font-size: calc(24px * var(--text-scale));
 }
 .auth-done > p:not(.auth-note) {
   margin: 0 0 18px;
   color: var(--ink-soft);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   line-height: 1.6;
 }
 .auth-done .auth-note {
@@ -549,7 +549,7 @@ button {
   margin: 0;
   font-family: 'Gowun Batang', serif;
   color: var(--green);
-  font-size: 19px;
+  font-size: calc(19px * var(--text-scale));
 }
 .field > .field-label-row {
   display: flex;
@@ -627,7 +627,7 @@ button {
 .map-heading span {
   display: block;
   color: var(--green-2);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -635,7 +635,7 @@ button {
   display: block;
   margin-top: 3px;
   font-family: 'Gowun Batang', serif;
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale));
 }
 .notification-close {
   width: 29px;
@@ -682,12 +682,12 @@ button {
 .location-notice strong {
   display: block;
   margin-top: 2px;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .location-notice p {
   margin: 4px 0 0;
   color: var(--ink-soft);
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--text-scale));
   line-height: 1.5;
 }
 .location-notice-action {
@@ -698,7 +698,7 @@ button {
   padding: 0 12px;
   color: white;
   background: var(--green);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   font-weight: 800;
   cursor: pointer;
 }
@@ -740,12 +740,12 @@ button {
 }
 .nearby-banner-main strong {
   color: var(--ink);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .nearby-banner-main small {
   margin-top: 3px;
   color: var(--ink-soft);
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--text-scale));
 }
 /* 지도 제목 5번 누르기로 여는 위치 고르기 */
 .map-heading {
@@ -782,12 +782,12 @@ button {
 }
 .location-picker strong {
   color: var(--ink);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .location-picker small {
   margin-top: 2px;
   color: var(--ink-soft);
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--text-scale));
 }
 /* 위치 권한을 묻기 전 설명 화면 */
 .location-intro-layer {
@@ -827,7 +827,7 @@ button {
   text-align: center;
   color: var(--green);
   font-family: 'Gowun Batang', serif;
-  font-size: 21px;
+  font-size: calc(21px * var(--text-scale));
 }
 .location-intro ul {
   margin: 0 0 6px;
@@ -841,7 +841,7 @@ button {
   grid-template-columns: 30px 1fr;
   align-items: center;
   gap: 9px;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   line-height: 1.5;
 }
 .location-intro li > svg {
@@ -858,7 +858,7 @@ button {
   border-radius: 12px;
   color: #8a4a1f;
   background: #f8e7d6;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   line-height: 1.5;
 }
 .map-viewport {
@@ -1229,7 +1229,7 @@ button {
   position: absolute;
   top: 3px;
   color: var(--danger);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   font-weight: 800;
 }
 .compass i {
@@ -1249,7 +1249,7 @@ button {
   border-radius: 99px;
   color: #69756c;
   background: rgba(255, 252, 244, 0.78);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   font-weight: 650;
   white-space: nowrap;
   pointer-events: none;
@@ -1288,7 +1288,7 @@ button {
   place-items: center;
   color: var(--green);
   background: rgba(220, 232, 218, 0.66);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   font-weight: 800;
   pointer-events: none;
 }
@@ -1316,7 +1316,7 @@ button {
   padding: 4px 7px;
   color: #9a9e98;
   background: transparent;
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   font-weight: 450;
   cursor: pointer;
   transition:
@@ -1371,7 +1371,7 @@ button {
 .map-options > strong {
   display: block;
   margin-bottom: 10px;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .map-options > div {
   min-height: 36px;
@@ -1383,7 +1383,7 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .map-options i {
   font-style: normal;
@@ -1503,12 +1503,12 @@ button {
 }
 .place-copy small {
   color: var(--ink-soft);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 .status {
   padding: 4px 7px;
   border-radius: 99px;
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   font-weight: 800;
 }
 .status.complete {
@@ -1527,13 +1527,13 @@ button {
   display: block;
   margin: 7px 0 5px;
   font-family: 'Gowun Batang', serif;
-  font-size: 20px;
+  font-size: calc(20px * var(--text-scale));
 }
 .place-copy p {
   margin: 0;
   white-space: pre-line;
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   line-height: 1.5;
 }
 .card-arrow {
@@ -1563,7 +1563,7 @@ button {
   gap: 3px;
   color: #92998f;
   background: transparent;
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   font-weight: 650;
   cursor: pointer;
 }
@@ -1603,7 +1603,7 @@ button {
 .content-header > p:last-child {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .collection-summary {
   position: relative;
@@ -1628,7 +1628,7 @@ button {
 }
 .collection-summary span {
   color: rgba(255, 255, 255, 0.72);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 .collection-summary .seal {
   position: absolute;
@@ -1671,7 +1671,7 @@ button {
   color: white;
   background: var(--green);
   font-family: 'Gowun Batang', serif;
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale));
 }
 .chapter-number.available {
   color: var(--green);
@@ -1686,18 +1686,18 @@ button {
 .story-card-copy small {
   margin-bottom: 4px;
   color: var(--green-2);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   font-weight: 700;
 }
 .story-card-copy strong {
   margin-bottom: 4px;
   font-family: 'Gowun Batang', serif;
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale));
 }
 .story-card-copy span {
   overflow: hidden;
   color: var(--ink-soft);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1717,7 +1717,7 @@ button {
 .story-library-header div > p:last-child {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .library-count {
   flex: 0 0 auto;
@@ -1730,11 +1730,11 @@ button {
   gap: 2px;
   color: var(--green);
   background: var(--green-3);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 .library-count strong {
   font-family: 'Gowun Batang', serif;
-  font-size: 20px;
+  font-size: calc(20px * var(--text-scale));
 }
 .story-search {
   height: 50px;
@@ -1755,7 +1755,7 @@ button {
   outline: 0;
   color: var(--ink);
   background: transparent;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .story-search input::placeholder {
   color: #9a9e96;
@@ -1780,7 +1780,7 @@ button {
   gap: 7px;
   margin: 13px 2px 18px;
   color: var(--ink-soft);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 .library-note svg {
   flex: 0 0 auto;
@@ -1868,7 +1868,7 @@ button {
   left: 14px;
   bottom: 10px;
   color: rgba(255, 255, 255, 0.9);
-  font-size: 7px;
+  font-size: calc(7px * var(--text-scale));
   font-weight: 700;
   letter-spacing: 0.12em;
   writing-mode: vertical-rl;
@@ -1883,30 +1883,30 @@ button {
 .book-card-content > small {
   margin-bottom: 6px;
   color: var(--green-2);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   font-weight: 750;
 }
 .book-card-content > strong {
   font-family: 'Gowun Batang', serif;
-  font-size: 18px;
+  font-size: calc(18px * var(--text-scale));
   line-height: 1.25;
 }
 .book-subtitle {
   margin-top: 4px;
   overflow: hidden;
   color: var(--ink-soft);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .book-progress-copy {
   margin-top: 14px;
   color: var(--ink-soft);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .book-progress-copy b {
   color: var(--green);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 .book-progress-track {
   height: 5px;
@@ -1941,11 +1941,11 @@ button {
 .book-empty strong {
   margin-top: 12px;
   color: var(--ink);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
 }
 .book-empty span {
   margin-top: 5px;
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 .story-detail-screen {
   padding: 0 0 112px;
@@ -1982,7 +1982,7 @@ button {
   bottom: 22px;
 }
 .story-detail-title > span {
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -1994,7 +1994,7 @@ button {
 .story-detail-title p {
   margin: 0;
   color: rgba(255, 255, 255, 0.78);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 .book-detail-progress {
   margin: -1px 18px 0;
@@ -2010,11 +2010,11 @@ button {
   margin-bottom: 9px;
 }
 .book-detail-progress strong {
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 .book-detail-progress span {
   color: var(--green);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   font-weight: 800;
 }
 .chapter-heading {
@@ -2026,14 +2026,14 @@ button {
 .chapter-heading h3 {
   margin: 4px 0 0;
   font-family: 'Gowun Batang', serif;
-  font-size: 19px;
+  font-size: calc(19px * var(--text-scale));
 }
 .chapter-heading > span {
   padding: 5px 8px;
   border-radius: 8px;
   color: var(--green);
   background: var(--green-3);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   font-weight: 750;
 }
 .book-chapter-list {
@@ -2070,7 +2070,7 @@ button {
   color: white;
   background: var(--green);
   font-family: 'Gowun Batang', serif;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale));
 }
 .book-chapter-list .locked .chapter-index {
   color: #858b84;
@@ -2085,20 +2085,20 @@ button {
 .chapter-info small {
   margin-bottom: 4px;
   color: var(--green-2);
-  font-size: 7px;
+  font-size: calc(7px * var(--text-scale));
   font-weight: 700;
 }
 .chapter-info strong {
   overflow: hidden;
   font-family: 'Gowun Batang', serif;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .chapter-info > span {
   margin-top: 5px;
   color: var(--ink-soft);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .book-chapter-list button > svg {
   color: var(--green);
@@ -2110,7 +2110,7 @@ button {
 .book-chapter-list .locked .chapter-info strong {
   color: #737a73;
   font-family: inherit;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 650;
 }
 .avatar-stage {
@@ -2148,7 +2148,7 @@ button {
   display: grid;
   place-items: center;
   background: #f0bf8f;
-  font-size: 17px;
+  font-size: calc(17px * var(--text-scale));
   letter-spacing: 4px;
 }
 .avatar-character .hat {
@@ -2211,13 +2211,13 @@ button {
   border-radius: 99px;
   color: white;
   background: var(--green);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   font-weight: 700;
 }
 .section-title {
   margin: 0 0 12px;
   font-family: 'Gowun Batang', serif;
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale));
 }
 .gear-grid {
   display: grid;
@@ -2247,7 +2247,7 @@ button {
   font-family: 'Gowun Batang', serif;
 }
 .gear-grid small {
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .gear-grid .locked {
   opacity: 0.55;
@@ -2275,7 +2275,7 @@ button {
 }
 .avatar-main-head > div > span {
   color: var(--ink-soft);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 /* '수집한 역사 아이템' 바로 위의 큰 경쟁 버튼 */
 .competition-button {
@@ -2308,12 +2308,12 @@ button {
   display: block;
 }
 .competition-button strong {
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale));
   font-weight: 800;
 }
 .competition-button small {
   margin-top: 3px;
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   opacity: 0.85;
 }
 .avatar-power {
@@ -2334,11 +2334,11 @@ button {
 }
 .avatar-power span {
   color: var(--ink-soft);
-  font-size: 7px;
+  font-size: calc(7px * var(--text-scale));
 }
 .avatar-power strong {
   margin-top: 2px;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
 }
 .avatar-power > span {
   display: flex;
@@ -2383,7 +2383,7 @@ button {
   padding: 10px 12px;
   border-radius: 12px;
   background: white;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--text-scale));
   line-height: 1.5;
 }
 .power-steps li > span {
@@ -2413,13 +2413,13 @@ button {
   display: block;
   margin-bottom: 6px;
   color: var(--green);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .power-breakdown div {
   display: flex;
   justify-content: space-between;
   padding: 4px 0;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .power-breakdown div.total {
   margin-top: 4px;
@@ -2427,7 +2427,7 @@ button {
   border-top: 1px dashed rgba(55, 66, 55, 0.25);
   color: var(--green);
   font-weight: 800;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
 }
 
 /* 도전장 링크 */
@@ -2447,12 +2447,12 @@ button {
   display: block;
 }
 .challenge-invite strong {
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
 }
 .challenge-invite span {
   margin-top: 2px;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .challenge-share {
   flex: none;
@@ -2466,7 +2466,7 @@ button {
   gap: 6px;
   color: white;
   background: #b5553f;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: 800;
   cursor: pointer;
 }
@@ -2482,14 +2482,14 @@ button {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: white;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .challenge-card {
   margin-top: 24px;
 }
 .challenge-card h1 {
   margin-top: 6px;
-  font-size: 22px;
+  font-size: calc(22px * var(--text-scale));
   line-height: 1.4;
 }
 .challenge-avatar {
@@ -2542,11 +2542,11 @@ button {
 .battle-record-stats strong {
   display: block;
   color: var(--green);
-  font-size: 18px;
+  font-size: calc(18px * var(--text-scale));
 }
 .battle-record-stats span {
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 .battle-record-list {
   margin: 10px 0 0;
@@ -2560,7 +2560,7 @@ button {
   gap: 8px;
   padding: 7px 2px;
   border-top: 1px solid var(--line);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .battle-record-list .result {
   width: 24px;
@@ -2569,7 +2569,7 @@ button {
   display: grid;
   place-items: center;
   color: white;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 800;
 }
 .battle-record-list .result.win {
@@ -2580,12 +2580,12 @@ button {
 }
 .battle-record-list time {
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .battle-record-empty {
   margin: 10px 0 0;
   color: var(--ink-soft);
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--text-scale));
   text-align: center;
 }
 
@@ -2596,7 +2596,7 @@ button {
   align-items: center;
   gap: 4px 6px;
   margin-top: 6px;
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 .place-items-label {
   color: var(--ink-soft);
@@ -2671,7 +2671,7 @@ button {
   padding: 10px 12px;
   border-radius: 14px;
   background: rgba(255, 252, 245, 0.9);
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--text-scale));
 }
 .inventory-heading {
   display: flex;
@@ -2683,7 +2683,7 @@ button {
   border-radius: 8px;
   color: var(--green);
   background: var(--green-3);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   font-weight: 800;
 }
 .item-category-tabs {
@@ -2701,7 +2701,7 @@ button {
   border-radius: 10px;
   color: #828880;
   background: transparent;
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   font-weight: 750;
   cursor: pointer;
 }
@@ -2771,14 +2771,14 @@ button {
 .history-item-grid > button > small {
   margin-top: 7px;
   color: var(--green-2);
-  font-size: 7px;
+  font-size: calc(7px * var(--text-scale));
   font-weight: 800;
 }
 .history-item-grid > button > strong {
   width: 100%;
   margin-top: 3px;
   overflow: hidden;
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2862,19 +2862,19 @@ button {
   border-radius: 8px;
   color: var(--green);
   background: var(--green-3);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   font-weight: 800;
 }
 .item-detail-modal h2 {
   margin: 9px 0 7px;
   font-family: 'Gowun Batang', serif;
-  font-size: 20px;
+  font-size: calc(20px * var(--text-scale));
 }
 .item-detail-modal > p {
   margin: 0 auto;
   max-width: 260px;
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   line-height: 1.65;
   word-break: keep-all;
 }
@@ -2891,7 +2891,7 @@ button {
   display: flex;
   justify-content: space-between;
   margin-bottom: 5px;
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 .item-stats b {
   color: var(--green);
@@ -2926,7 +2926,7 @@ button {
 .avatar-subhead h2 {
   margin-top: 4px;
   font-family: 'Gowun Batang', serif;
-  font-size: 21px;
+  font-size: calc(21px * var(--text-scale));
 }
 .competition-intro {
   display: flex;
@@ -2943,12 +2943,12 @@ button {
   display: block;
 }
 .competition-intro strong {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .competition-intro span {
   margin-top: 4px;
   color: rgba(255, 255, 255, 0.7);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .friend-list {
   display: flex;
@@ -2980,7 +2980,7 @@ button {
   color: white;
   background: #51748b;
   font-family: 'Gowun Batang', serif;
-  font-size: 17px;
+  font-size: calc(17px * var(--text-scale));
   box-shadow: 0 3px 9px rgba(0, 0, 0, 0.1);
 }
 .friend-avatar.red {
@@ -2994,17 +2994,17 @@ button {
 }
 .friend-list small {
   color: var(--green-2);
-  font-size: 7px;
+  font-size: calc(7px * var(--text-scale));
   font-weight: 700;
 }
 .friend-list strong {
   margin-top: 3px;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .friend-list i {
   margin-top: 4px;
   color: var(--ink-soft);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   font-style: normal;
 }
 .challenge-label {
@@ -3012,7 +3012,7 @@ button {
   border-radius: 9px;
   color: var(--green);
   background: var(--green-3);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   font-weight: 800;
 }
 .battle-screen {
@@ -3033,18 +3033,18 @@ button {
 }
 .battle-header div > span {
   color: var(--ink-soft);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .battle-header div > strong {
   margin-top: 3px;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .battle-live {
   padding: 6px 8px;
   border-radius: 8px;
   color: #8b4839;
   background: #f2dbd3;
-  font-size: 7px;
+  font-size: calc(7px * var(--text-scale));
   font-weight: 800;
 }
 .battle-arena {
@@ -3088,7 +3088,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 4px;
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .fighter-name span {
   overflow: hidden;
@@ -3098,7 +3098,7 @@ button {
 }
 .fighter-name strong {
   color: var(--green);
-  font-size: 7px;
+  font-size: calc(7px * var(--text-scale));
 }
 .hp-track {
   height: 9px;
@@ -3121,7 +3121,7 @@ button {
 }
 .fighter > small {
   color: var(--ink-soft);
-  font-size: 7px;
+  font-size: calc(7px * var(--text-scale));
 }
 .versus {
   position: absolute;
@@ -3139,7 +3139,7 @@ button {
   background: var(--danger);
   box-shadow: 0 6px 13px rgba(101, 54, 43, 0.2);
   font-family: 'Gowun Batang', serif;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
 }
 .battle-question-card {
   position: relative;
@@ -3156,13 +3156,13 @@ button {
   border-radius: 7px;
   color: var(--green);
   background: var(--green-3);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   font-weight: 800;
 }
 .battle-question-card h3 {
   margin: 10px 0 13px;
   font-family: 'Gowun Batang', serif;
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale));
   line-height: 1.45;
 }
 .battle-answers {
@@ -3180,7 +3180,7 @@ button {
   padding: 6px 9px;
   text-align: left;
   background: #f8f3e8;
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   cursor: pointer;
 }
 .battle-answers button:disabled {
@@ -3195,7 +3195,7 @@ button {
   place-items: center;
   color: var(--green);
   background: var(--green-3);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   font-weight: 800;
 }
 /* 대결이 끝난 뒤: 다시 도전 / 친구 목록으로 */
@@ -3215,7 +3215,7 @@ button {
   gap: 5px;
   color: var(--green);
   background: white;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 800;
   cursor: pointer;
 }
@@ -3249,7 +3249,7 @@ button {
 .battle-result-banner.lose {
   color: var(--green);
   background: rgba(255, 252, 244, 0.95);
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale));
 }
 @keyframes banner-pop {
   from {
@@ -3388,7 +3388,7 @@ button {
   background: var(--green-2);
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   font-family: 'Gowun Batang', serif;
-  font-size: 24px;
+  font-size: calc(24px * var(--text-scale));
 }
 .profile-head p,
 .profile-head h2 {
@@ -3396,16 +3396,16 @@ button {
 }
 .profile-head p {
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 .profile-head h2 {
   margin: 3px 0;
   font-family: 'Gowun Batang', serif;
-  font-size: 22px;
+  font-size: calc(22px * var(--text-scale));
 }
 .profile-head span {
   color: var(--green-2);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   font-weight: 700;
 }
 .profile-name {
@@ -3451,11 +3451,11 @@ button {
 }
 .profile-stats strong {
   margin: 5px 0 2px;
-  font-size: 17px;
+  font-size: calc(17px * var(--text-scale));
 }
 .profile-stats span {
   color: var(--ink-soft);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .profile-menu {
   overflow: hidden;
@@ -3488,7 +3488,7 @@ button {
   background: var(--green-3);
 }
 .profile-menu strong {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 
 /* Archive and settings */
@@ -3514,12 +3514,12 @@ button {
 }
 .subpage-header h1 {
   font-family: 'Gowun Batang', serif;
-  font-size: 20px;
+  font-size: calc(20px * var(--text-scale));
 }
 .subpage-header p {
   margin-top: 4px;
   color: var(--ink-soft);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .archive-period {
   display: flex;
@@ -3540,7 +3540,7 @@ button {
   display: block;
   margin: 0 0 6px 2px;
   color: rgba(255, 255, 255, 0.65);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .archive-period select {
   height: 36px;
@@ -3550,7 +3550,7 @@ button {
   outline: 0;
   color: white;
   background: rgba(255, 255, 255, 0.12);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 700;
 }
 .archive-period select option {
@@ -3558,13 +3558,13 @@ button {
 }
 .archive-total {
   color: rgba(255, 255, 255, 0.7);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .archive-total strong {
   display: block;
   color: white;
   font-family: 'Gowun Batang', serif;
-  font-size: 23px;
+  font-size: calc(23px * var(--text-scale));
   line-height: 1;
 }
 .archive-timeline {
@@ -3607,12 +3607,12 @@ button {
   display: block;
 }
 .archive-date strong {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .archive-date small {
   margin-top: 2px;
   color: var(--ink-soft);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .archive-records {
   display: flex;
@@ -3647,12 +3647,12 @@ button {
 }
 .record-copy > small {
   color: var(--ink-soft);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .record-copy > strong {
   margin-top: 3px;
   font-family: 'Gowun Batang', serif;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale));
 }
 .record-badges {
   display: flex;
@@ -3701,13 +3701,13 @@ button {
   display: block;
 }
 .settings-group-title span {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 800;
 }
 .settings-group-title small {
   margin-top: 3px;
   color: var(--ink-soft);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 /* 설정 > 개인정보 고치기 */
 .profile-edit-preview {
@@ -3750,7 +3750,7 @@ button {
 .account-current {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   line-height: 1.5;
 }
 .account-social {
@@ -3766,12 +3766,12 @@ button {
   display: block;
 }
 .account-social strong {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .account-social div > span {
   margin-top: 4px;
   color: var(--ink-soft);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 .withdraw-button {
   display: block;
@@ -3780,7 +3780,7 @@ button {
   padding: 8px 12px;
   color: #9a948a;
   background: none;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   text-decoration: underline;
   cursor: pointer;
 }
@@ -3802,12 +3802,12 @@ button {
   margin: 0;
   color: var(--ink);
   font-family: 'Gowun Batang', serif;
-  font-size: 20px;
+  font-size: calc(20px * var(--text-scale));
 }
 .confirm-dialog p {
   margin: 0 0 8px;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   line-height: 1.6;
 }
 .confirm-dialog p b {
@@ -3829,12 +3829,12 @@ button {
   display: block;
 }
 .settings-row strong {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .settings-row div > span {
   margin-top: 4px;
   color: var(--ink-soft);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .settings-segments {
   display: grid;
@@ -3851,7 +3851,7 @@ button {
   border-radius: 9px;
   color: #858b84;
   background: transparent;
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   font-weight: 700;
   cursor: pointer;
 }
@@ -3920,12 +3920,12 @@ button {
   display: block;
 }
 .account-card strong {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .account-card span {
   margin-top: 4px;
   color: var(--ink-soft);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .settings-screen > .action-button.ghost {
   color: var(--danger);
@@ -3935,7 +3935,7 @@ button {
   margin: 20px 0 0;
   text-align: center;
   color: #a19e95;
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 
 /* Learn */
@@ -3973,7 +3973,7 @@ button {
   bottom: 25px;
 }
 .hero-label span {
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -3992,7 +3992,7 @@ button {
   padding: 6px 9px;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.18);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   backdrop-filter: blur(8px);
 }
 .learn-article {
@@ -4010,13 +4010,13 @@ button {
   display: block;
 }
 .difficulty-row > div:first-child span {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 750;
 }
 .difficulty-row > div:first-child small {
   margin-top: 3px;
   color: var(--ink-soft);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .segment-control {
   display: flex;
@@ -4031,7 +4031,7 @@ button {
   padding: 0 9px;
   color: #81877e;
   background: transparent;
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   font-weight: 700;
   cursor: pointer;
 }
@@ -4046,7 +4046,7 @@ button {
   gap: 10px;
   margin-top: 26px;
   color: var(--green-2);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   font-weight: 800;
   letter-spacing: 0.12em;
 }
@@ -4058,13 +4058,13 @@ button {
 .learn-article h2 {
   margin: 9px 0 17px;
   font-family: 'Gowun Batang', serif;
-  font-size: calc(26px * var(--text-scale));
+  font-size: calc(26px * var(--read-scale));
   line-height: 1.42;
   letter-spacing: -0.03em;
 }
 .learn-article p {
   color: #556058;
-  font-size: calc(13px * var(--text-scale));
+  font-size: calc(13px * var(--read-scale));
   line-height: 1.85;
   word-break: keep-all;
 }
@@ -4091,13 +4091,13 @@ button {
   padding: 4px 9px;
   color: white;
   background: var(--gold);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   font-weight: 800;
 }
 .history-note p {
   margin: 0;
   color: #625b4f;
-  font-size: calc(11px * var(--text-scale));
+  font-size: calc(11px * var(--read-scale));
   line-height: 1.7;
 }
 .learn-article figure {
@@ -4114,12 +4114,12 @@ button {
   margin-top: 8px;
   color: #92978f;
   text-align: center;
-  font-size: calc(8px * var(--text-scale));
+  font-size: calc(8px * var(--read-scale));
 }
 .learn-article h3 {
   margin: 26px 0 10px;
   font-family: 'Gowun Batang', serif;
-  font-size: calc(18px * var(--text-scale));
+  font-size: calc(18px * var(--read-scale));
 }
 .mini-quiz {
   display: flex;
@@ -4136,12 +4136,12 @@ button {
   display: block;
 }
 .mini-quiz strong {
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 .mini-quiz span {
   margin-top: 4px;
   color: var(--ink-soft);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .learn-references {
   margin-top: 22px;
@@ -4151,13 +4151,13 @@ button {
 .learn-references h4 {
   margin: 0 0 6px;
   color: #92978f;
-  font-size: calc(9px * var(--text-scale));
+  font-size: calc(9px * var(--read-scale));
 }
 .learn-references ul {
   margin: 0;
   padding-left: 14px;
   color: #92978f;
-  font-size: calc(9px * var(--text-scale));
+  font-size: calc(9px * var(--read-scale));
   line-height: 1.7;
 }
 .learn-references a {
@@ -4182,7 +4182,7 @@ button {
 .learn-actions .action-button {
   min-height: 50px;
   padding: 0 10px;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 
 /* Complete modal */
@@ -4235,12 +4235,12 @@ button {
   margin: 7px 0 8px;
   font-family: 'Gowun Batang', serif;
   color: var(--green);
-  font-size: 23px;
+  font-size: calc(23px * var(--text-scale));
 }
 .complete-modal > p:not(.eyebrow) {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   line-height: 1.6;
 }
 .earned-place {
@@ -4255,18 +4255,18 @@ button {
 .earned-place span {
   grid-column: 1/-1;
   color: var(--green-2);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   font-weight: 800;
 }
 .earned-place strong {
   margin-top: 4px;
   font-family: 'Gowun Batang', serif;
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale));
 }
 .earned-place small {
   align-self: end;
   color: var(--ink-soft);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 .complete-actions {
   display: grid;
@@ -4283,7 +4283,7 @@ button {
 .complete-actions .action-button {
   min-height: 49px;
   padding: 0 9px;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .confetti {
   position: fixed;
@@ -4338,13 +4338,13 @@ button {
   color: var(--green);
   background: white;
   box-shadow: 0 2px 6px rgba(40, 50, 40, 0.12);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   font-weight: 800;
   word-break: keep-all;
 }
 .quiz-body .quiz-mate-bubble {
   color: var(--green);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 .quiz-mate.happy .quiz-mate-bubble {
   color: #7a4b00;
@@ -4382,7 +4382,7 @@ button {
   position: absolute;
   z-index: 4;
   color: #f0b429;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-style: normal;
   line-height: 1;
   animation: mate-spark 0.9s ease-out both;
@@ -4399,7 +4399,7 @@ button {
 .mate-spark:nth-of-type(3) {
   top: -10px;
   right: 6px;
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   animation-delay: 0.3s;
 }
 @keyframes mate-jump {
@@ -4466,18 +4466,18 @@ button {
 }
 .quiz-header div > span {
   color: var(--ink-soft);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 .quiz-header div > strong {
   margin-top: 3px;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .quiz-xp {
   padding: 6px 8px;
   border-radius: 8px;
   color: var(--green);
   background: var(--green-3);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   font-weight: 800;
 }
 .quiz-progress {
@@ -4506,14 +4506,14 @@ button {
 .quiz-body h1 {
   margin: 15px 0 8px;
   font-family: 'Gowun Batang', serif;
-  font-size: calc(24px * var(--text-scale));
+  font-size: calc(24px * var(--read-scale));
   line-height: 1.5;
   word-break: keep-all;
 }
 .quiz-body > p {
   margin: 0 0 25px;
   color: var(--ink-soft);
-  font-size: calc(10px * var(--text-scale));
+  font-size: calc(10px * var(--read-scale));
 }
 .answer-list {
   display: flex;
@@ -4548,11 +4548,11 @@ button {
   place-items: center;
   color: var(--green);
   background: var(--green-3);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 800;
 }
 .answer-list button strong {
-  font-size: calc(12px * var(--text-scale));
+  font-size: calc(12px * var(--read-scale));
 }
 .answer-list button i {
   width: 24px;
@@ -4625,16 +4625,16 @@ button {
 .result-level {
   margin: 0 0 10px;
   color: var(--green);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 800;
 }
 .feedback strong {
-  font-size: calc(11px * var(--text-scale));
+  font-size: calc(11px * var(--read-scale));
 }
 .feedback p {
   margin: 4px 0 0;
   color: var(--ink-soft);
-  font-size: calc(9px * var(--text-scale));
+  font-size: calc(9px * var(--read-scale));
   line-height: 1.55;
 }
 .quiz-action {
@@ -4675,7 +4675,7 @@ button {
 .result-screen > p:not(.eyebrow) {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .score-ring {
   position: relative;
@@ -4710,12 +4710,12 @@ button {
 }
 .score-ring span {
   color: var(--ink-soft);
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale));
 }
 .score-ring small {
   margin-top: 4px;
   color: var(--ink-soft);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 .result-card {
   width: 100%;
@@ -4735,12 +4735,12 @@ button {
 }
 .result-card span {
   color: var(--ink-soft);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 .result-card strong {
   margin-top: 5px;
   color: var(--green);
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale));
 }
 .result-screen .action-button {
   margin-top: 9px;
@@ -5062,7 +5062,7 @@ img.character-item[style*='height'] {
   color: var(--green);
   background: var(--green-3);
   font-family: 'Gowun Batang', serif;
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale));
   font-weight: 700;
 }
 .equip-slots button:not(.filled) .slot-art {
@@ -5078,11 +5078,11 @@ img.character-item[style*='height'] {
 }
 .equip-slots small {
   color: var(--ink-soft);
-  font-size: 7px;
+  font-size: calc(7px * var(--text-scale));
 }
 .equip-slots strong {
   margin-top: 2px;
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 .history-item-grid > button.worn {
   border-color: var(--green-2);
@@ -5097,7 +5097,7 @@ img.character-item[style*='height'] {
   border-radius: 6px;
   color: white;
   background: var(--green);
-  font-size: 7px;
+  font-size: calc(7px * var(--text-scale));
   font-style: normal;
   font-weight: 800;
 }
@@ -5136,7 +5136,7 @@ img.character-item[style*='height'] {
 .onboarding-head p {
   margin: 7px 0 0;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   line-height: 1.55;
 }
 .onboarding-preview {
@@ -5168,7 +5168,7 @@ img.character-item[style*='height'] {
   display: block;
   margin: 0 0 -8px 2px;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 700;
 }
 .option-row .settings-segments {
@@ -5230,7 +5230,7 @@ img.character-item[style*='height'] {
 .face-guide {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   line-height: 1.6;
 }
 .face-guide.face-notice {
@@ -5257,7 +5257,7 @@ img.character-item[style*='height'] {
   gap: 8px;
   color: var(--green);
   background: white;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: 800;
   cursor: pointer;
 }
@@ -5311,7 +5311,7 @@ img.character-item[style*='height'] {
   display: grid;
   place-items: center;
   color: white;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .webcam-error {
   display: grid;
@@ -5323,7 +5323,7 @@ img.character-item[style*='height'] {
 }
 .webcam-error p {
   margin: 0;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   line-height: 1.6;
 }
 .webcam-error .action-button {
@@ -5347,7 +5347,7 @@ img.character-item[style*='height'] {
   gap: 10px;
   min-height: 48px;
   padding: 0 16px;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale));
   font-weight: 800;
   list-style: none;
   cursor: pointer;
@@ -5365,7 +5365,7 @@ img.character-item[style*='height'] {
   place-items: center;
   color: var(--green);
   background: var(--green-3);
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale));
 }
 .help-item[open] summary::after {
   content: '−';
@@ -5379,7 +5379,7 @@ img.character-item[style*='height'] {
 .help-contact-copy {
   margin: -4px 0 10px;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .help-contact {
   display: grid;
@@ -5396,7 +5396,7 @@ img.character-item[style*='height'] {
   gap: 6px;
   color: var(--green);
   background: white;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: 800;
   cursor: pointer;
 }
@@ -5405,7 +5405,7 @@ img.character-item[style*='height'] {
   margin-top: 0;
 }
 .inquiry-kinds button {
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .field textarea {
   width: 100%;
@@ -5415,7 +5415,7 @@ img.character-item[style*='height'] {
   outline: none;
   background: rgba(255, 255, 255, 0.75);
   font: inherit;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   line-height: 1.6;
   resize: vertical;
 }
@@ -5438,7 +5438,7 @@ img.character-item[style*='height'] {
 .inquiry-sent p {
   margin: 0 0 8px;
   color: var(--ink-soft);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
 }
 .inquiry-sent .action-button {
   width: 100%;
@@ -5464,21 +5464,21 @@ img.character-item[style*='height'] {
 }
 .inquiry-head small {
   color: var(--ink-soft);
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--text-scale));
   font-weight: 700;
 }
 .inquiry-head strong {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--text-scale));
 }
 .inquiry-item summary em {
   flex: none;
   padding: 3px 8px;
   border-radius: 99px;
   font-style: normal;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--text-scale));
 }
 .inquiry-item summary em.waiting {
   color: #8a5a10;
@@ -5490,7 +5490,7 @@ img.character-item[style*='height'] {
 }
 .inquiry-body {
   padding: 0 16px 14px;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   line-height: 1.7;
 }
 .inquiry-body > p {
@@ -5506,7 +5506,7 @@ img.character-item[style*='height'] {
   display: block;
   margin-bottom: 4px;
   color: var(--green);
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--text-scale));
 }
 .inquiry-answer p {
   margin: 0;
@@ -5514,14 +5514,14 @@ img.character-item[style*='height'] {
 .inquiry-wait-note {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .help-item ul {
   margin: 0;
   padding: 0 16px 14px 32px;
   list-style: disc;
   color: var(--ink);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   line-height: 1.7;
 }
 .level-card {
@@ -5535,13 +5535,13 @@ img.character-item[style*='height'] {
 .level-card strong {
   display: block;
   font-family: 'Gowun Batang', serif;
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale));
 }
 .level-card span {
   display: block;
   margin-top: 4px;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   line-height: 1.5;
 }
 .level-card.active {
@@ -5597,7 +5597,7 @@ img.character-item[style*='height'] {
 .history-scene figcaption {
   margin-top: 8px;
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   text-align: center;
 }
 @keyframes scene-fade {
@@ -5623,7 +5623,7 @@ img.character-item[style*='height'] {
   border-radius: 14px;
   color: white;
   background: rgba(23, 78, 58, 0.94);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   text-align: center;
   box-shadow: 0 10px 24px rgba(23, 40, 30, 0.25);
   animation: scene-fade 0.3s ease;
@@ -5712,7 +5712,7 @@ button.settings-row {
   display: block;
   margin-top: 4px;
   color: var(--ink-soft);
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--text-scale));
   font-weight: 700;
   text-align: right;
 }
@@ -5807,7 +5807,7 @@ button.settings-row {
   border-radius: 99px;
   color: white;
   background: rgba(23, 50, 38, 0.72);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   font-weight: 800;
   white-space: nowrap;
 }
@@ -5833,7 +5833,7 @@ button.settings-row {
   border-radius: 14px;
   color: var(--ink);
   background: rgba(255, 252, 245, 0.96);
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--text-scale));
   line-height: 1.55;
   box-shadow: 0 6px 16px rgba(30, 40, 30, 0.18);
   animation: scene-fade 0.35s ease;
@@ -5867,7 +5867,7 @@ button.settings-row {
   padding: 4px 10px;
   border-radius: 99px;
   background: rgba(0, 0, 0, 0.35);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   font-weight: 800;
 }
 /* 위쪽은 말풍선, 아래 양옆은 인물 이름표가 있어서 두 캐릭터 사이(아래 가운데)에 둔다 */
@@ -5910,7 +5910,7 @@ button.settings-row {
   padding: 5px 11px;
   color: white;
   background: rgba(20, 31, 25, 0.55);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 /* 영상 장면 전체 화면 (브라우저 전체 화면 또는 화면을 덮는 방식) */
 .scene-stage.is-full {
@@ -5944,7 +5944,7 @@ button.settings-row {
   height: min(42vh, 54vw);
 }
 .scene-stage.is-full .actor-name {
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   padding: 4px 12px;
 }
 .scene-stage.is-full .scene-bubble {
@@ -5960,10 +5960,10 @@ button.settings-row {
   right: 16px;
 }
 .scene-stage.is-full .scene-play small {
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale));
 }
 .scene-stage.is-full .scene-tap {
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .scene-stage.is-full .scene-controls {
   bottom: calc(16px + env(safe-area-inset-bottom, 0px));
@@ -5987,7 +5987,7 @@ button.settings-row {
   gap: 4px;
   color: white;
   background: rgba(20, 31, 25, 0.62);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: 800;
   cursor: pointer;
 }
@@ -6009,7 +6009,7 @@ button.settings-row {
 }
 .library-count > span {
   text-align: center;
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   font-weight: 700;
 }
 .library-count i {
@@ -6048,7 +6048,7 @@ button.settings-row {
 .shelf-book > strong {
   width: 100%;
   overflow: hidden;
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--text-scale));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -6069,7 +6069,7 @@ button.settings-row {
   border-radius: 99px;
   color: white;
   background: var(--green-2);
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--text-scale));
   font-weight: 800;
   white-space: nowrap;
   box-shadow: 0 3px 8px rgba(37, 63, 48, 0.25);
@@ -6083,7 +6083,7 @@ button.settings-row {
   align-items: center;
   gap: 4px;
   color: var(--ink-soft);
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
   font-weight: 700;
 }
 .shelf-progress i {
@@ -6137,7 +6137,7 @@ button.settings-row {
   transform-origin: left;
   transition: transform 0.25s ease;
   font-family: 'Gowun Batang', serif;
-  font-size: 24px;
+  font-size: calc(24px * var(--text-scale));
   font-weight: 700;
 }
 .shelf-book:hover .book-face {
@@ -6150,13 +6150,13 @@ button.settings-row {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 21px;
+  font-size: calc(21px * var(--text-scale));
 }
 .book-face small {
   max-width: 64px;
   overflow: hidden;
   font-family: inherit;
-  font-size: 7.5px;
+  font-size: calc(7.5px * var(--text-scale));
   text-overflow: ellipsis;
   white-space: nowrap;
   opacity: 0.9;
@@ -6180,7 +6180,7 @@ button.settings-row {
   font-size: 28px;
 }
 .book3d.large .book-face small {
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   max-width: 86px;
 }
 .story-detail-top {
@@ -6189,7 +6189,7 @@ button.settings-row {
   align-items: center;
   padding: 14px 0 4px;
   text-align: center;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 800;
 }
 /* 이 책의 이야기를 열 수 있는 지도 장소 목록 */
@@ -6200,7 +6200,7 @@ button.settings-row {
   gap: 4px;
   margin: 0 0 8px;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   text-align: center;
 }
 .book-places svg {
@@ -6218,18 +6218,18 @@ button.settings-row {
 }
 .story-detail-cover small {
   color: var(--green-2);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   font-weight: 800;
 }
 .story-detail-cover h2 {
   margin: 5px 0;
   font-family: 'Gowun Batang', serif;
-  font-size: 22px;
+  font-size: calc(22px * var(--text-scale));
 }
 .story-detail-cover p {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 
 /* ======================================================================
@@ -6241,7 +6241,7 @@ button.settings-row {
 }
 .menu-count {
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   font-weight: 700;
 }
 .badge-grid {
@@ -6278,11 +6278,11 @@ button.settings-row {
   background: #e2e1db;
 }
 .badge-card strong {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .badge-card small {
   color: var(--ink-soft);
-  font-size: 8.5px;
+  font-size: calc(8.5px * var(--text-scale));
   line-height: 1.4;
 }
 .badge-card.locked strong {
@@ -6302,7 +6302,7 @@ button.settings-row {
   display: block;
   margin-top: 3px;
   color: var(--green-2);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   font-weight: 700;
 }
 .quiz-state {
@@ -6347,12 +6347,12 @@ button.settings-row {
 .quiz-loading h1 {
   margin: 6px 0 0;
   font-family: 'Gowun Batang', serif;
-  font-size: 22px;
+  font-size: calc(22px * var(--text-scale));
 }
 .quiz-loading p {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .quiz-loader {
   width: 70px;
@@ -6379,7 +6379,7 @@ button.settings-row {
   border-radius: 12px;
   color: var(--green);
   background: var(--green-3);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 700;
   line-height: 1.45;
 }
@@ -6410,10 +6410,10 @@ button.settings-row {
 }
 .battle-choice button strong {
   font-family: 'Gowun Batang', serif;
-  font-size: 20px;
+  font-size: calc(20px * var(--text-scale));
 }
 .battle-choice button span {
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--text-scale));
   opacity: 0.9;
 }
 .battle-choice .attack {
@@ -6447,7 +6447,7 @@ button.settings-row {
 }
 .hit-fx strong {
   color: #d83a2e;
-  font-size: 24px;
+  font-size: calc(24px * var(--text-scale));
   font-weight: 900;
   -webkit-text-stroke: 3px white;
   paint-order: stroke fill;
@@ -6455,7 +6455,7 @@ button.settings-row {
 }
 .hit-fx.blocked strong {
   color: #2f6fb0;
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale));
 }
 .hit-fx em {
   padding: 2px 8px;
@@ -6463,7 +6463,7 @@ button.settings-row {
   color: white;
   background: #2f6fb0;
   box-shadow: 0 3px 8px rgba(20, 40, 80, 0.3);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-style: normal;
   font-weight: 900;
   animation: fx-rise 1.1s ease-out both;
@@ -6639,7 +6639,7 @@ button.settings-row {
   padding: 0 14px;
   color: white;
   background: rgba(20, 30, 24, 0.45);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 800;
   cursor: pointer;
 }
@@ -6701,10 +6701,10 @@ button.settings-row {
   margin-bottom: 5px;
   color: var(--green);
   font-family: 'Gowun Batang', serif;
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale));
 }
 .tour-body {
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--text-scale));
   line-height: 1.6;
 }
 .tour-legend {
@@ -6770,7 +6770,7 @@ button.settings-row {
   min-height: 36px;
   border-radius: 11px;
   padding: 0 14px;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 800;
   cursor: pointer;
 }
@@ -6845,11 +6845,11 @@ button.settings-row {
   display: block;
 }
 .tour-replay strong {
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
 }
 .tour-replay small {
   margin-top: 3px;
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   opacity: 0.85;
 }
 
@@ -6929,19 +6929,19 @@ button.settings-row {
 .reward-count {
   margin: 0 0 4px;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 800;
 }
 .reward-modal h2 {
   margin: 0 0 8px;
   color: var(--green);
   font-family: 'Gowun Batang', serif;
-  font-size: 21px;
+  font-size: calc(21px * var(--text-scale));
 }
 .reward-desc {
   margin: 0 0 18px;
   color: var(--ink-soft);
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--text-scale));
   line-height: 1.6;
 }
 /* 움직임 줄이기: 돌지 않고 살며시 나타난다 */
@@ -7012,16 +7012,16 @@ button.settings-row {
 }
 /* 다섯 글자가 한 줄(세로)로 들어가도록 칸 높이에 맞춘 글자 크기 */
 .item-picture.small .item-tag {
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   letter-spacing: 0;
   padding: 3px 2px 4px;
 }
 .item-detail-art .item-tag {
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale));
   letter-spacing: 0;
 }
 .reward-art .item-tag {
-  font-size: 18px;
+  font-size: calc(18px * var(--text-scale));
 }
 
 /* 좁은 화면(폭 360px 이하): 버튼 글자가 한 줄에 들어가도록 여백과 글자 크기를 조금 줄인다 */
@@ -7029,7 +7029,7 @@ button.settings-row {
   .action-button {
     gap: 6px;
     padding: 0 12px;
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale));
   }
   .complete-actions .action-button,
   .onboarding-actions .action-button {
@@ -7068,7 +7068,7 @@ button.settings-row {
   order: 3;
   width: 100%;
   color: var(--ink-soft);
-  font-size: 8.5px;
+  font-size: calc(8.5px * var(--text-scale));
   font-weight: 700;
   line-height: 1.35;
   word-break: keep-all;
@@ -7096,7 +7096,7 @@ button.settings-row {
   background: rgba(255, 255, 255, 0.22);
 }
 .together .boss-button strong {
-  font-size: 18px;
+  font-size: calc(18px * var(--text-scale));
 }
 .together .versus-button {
   min-height: 56px;
@@ -7146,13 +7146,13 @@ button.settings-row {
 .boss-title {
   margin: 10px 0 6px;
   font-family: 'Gowun Batang', serif;
-  font-size: 18px;
+  font-size: calc(18px * var(--text-scale));
   color: var(--green);
 }
 .boss-text {
   margin: 0 0 12px;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   line-height: 1.6;
 }
 .boss-face {
@@ -7215,7 +7215,7 @@ button.settings-row {
   border-radius: 12px;
   background: white;
   font: inherit;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
 }
 .boss-name-row button,
 .boss-add {
@@ -7234,17 +7234,17 @@ button.settings-row {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .boss-warn {
   margin: 8px 0 0;
   color: var(--danger);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .boss-note {
   margin: 10px 0 12px;
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 .boss-primary {
   width: 100%;
@@ -7257,7 +7257,7 @@ button.settings-row {
   gap: 5px;
   color: white;
   background: var(--green);
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale));
   font-weight: 800;
   cursor: pointer;
 }
@@ -7275,7 +7275,7 @@ button.settings-row {
   justify-content: space-between;
   min-height: 24px;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   font-weight: 800;
 }
 .boss-combo {
@@ -7283,11 +7283,11 @@ button.settings-row {
   border-radius: 999px;
   color: white;
   background: var(--gold);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .boss-name {
   margin: 8px 0 6px;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   font-weight: 800;
 }
 .boss-hp {
@@ -7298,7 +7298,7 @@ button.settings-row {
   display: block;
   margin-top: 4px;
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 .boss-turn {
   margin: 0 0 6px;
@@ -7309,7 +7309,7 @@ button.settings-row {
 }
 .boss-turn.small {
   margin: 0 0 8px;
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale));
   text-align: left;
 }
 .boss-panel > .boss-text {
@@ -7334,15 +7334,15 @@ button.settings-row {
 }
 .level-picker strong {
   color: var(--green);
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale));
 }
 .level-picker span {
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .level-picker em {
   color: #6c4f9a;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-style: normal;
   font-weight: 800;
 }
@@ -7353,7 +7353,7 @@ button.settings-row {
   margin: 0 0 6px;
   padding: 9px 11px;
   border-radius: 12px;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 700;
   line-height: 1.5;
 }
@@ -7369,7 +7369,7 @@ button.settings-row {
   display: block;
   margin-bottom: 10px;
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   line-height: 1.5;
 }
 .boss-end {
@@ -7378,7 +7378,7 @@ button.settings-row {
 .boss-end h3 {
   margin: 4px 0 8px;
   font-family: 'Gowun Batang', serif;
-  font-size: 19px;
+  font-size: calc(19px * var(--text-scale));
   color: var(--green);
 }
 .boss-end-emoji {
@@ -7397,7 +7397,7 @@ button.settings-row {
   border-radius: 999px;
   color: var(--green);
   background: var(--green-3);
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale));
   font-weight: 800;
 }
 .boss-log {
@@ -7408,12 +7408,12 @@ button.settings-row {
 .boss-log h4 {
   margin: 0 0 6px;
   color: var(--green);
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale));
 }
 .boss-log-rate {
   margin: 0;
   color: var(--ink);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
 }
 .boss-log .battle-record-list li {
   grid-template-columns: 46px 1fr auto;
@@ -7430,7 +7430,7 @@ button.settings-row {
 .boss-reward {
   margin: 0 0 12px;
   color: var(--gold);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 800;
 }
 .boss-end-actions {
@@ -7448,7 +7448,7 @@ button.settings-row {
   gap: 5px;
   color: var(--green);
   background: white;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 800;
   cursor: pointer;
 }
@@ -7457,12 +7457,12 @@ button.settings-row {
   border-color: transparent;
   color: white;
   background: var(--green);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 
 /* 보스전: 하트·제한 시간·반격 흔들림 */
 .boss-hearts {
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale));
   letter-spacing: 2px;
 }
 .boss-timer {
@@ -7491,7 +7491,7 @@ button.settings-row {
 .boss-timer strong {
   min-width: 34px;
   text-align: right;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 /* 같은 흔들림 이름 두 개를 번갈아 써서 반격마다 다시 시작한다 */
 .boss-screen.shake-0 {
@@ -7548,7 +7548,7 @@ button.settings-row {
 .battle-pick-help {
   margin: 8px 0 10px;
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   line-height: 1.5;
 }
 
@@ -7576,14 +7576,14 @@ button.settings-row {
 .learn-article figure.learn-photo figcaption {
   margin-top: 8px;
   color: #625b4f;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   line-height: 1.5;
 }
 .learn-article figure.learn-photo figcaption small {
   display: block;
   margin-top: 2px;
   color: #92978f;
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .photo-viewer {
   position: fixed;
@@ -7607,14 +7607,14 @@ button.settings-row {
   margin: 0;
   color: #fff;
   text-align: center;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   line-height: 1.5;
 }
 .photo-viewer p small {
   display: block;
   margin-top: 2px;
   color: #c9ccc6;
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 .photo-viewer-close {
   position: absolute;
@@ -7676,7 +7676,7 @@ button.settings-row {
   gap: 14px;
   margin-top: 6px;
   color: #625b4f;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .photo-nav button {
   display: none; /* 휴대폰은 밀어서 넘기고, 화살표는 마우스가 있는 컴퓨터에서만 보인다 */
@@ -7686,7 +7686,7 @@ button.settings-row {
   border-radius: 50%;
   background: #fff;
   color: #556058;
-  font-size: 18px;
+  font-size: calc(18px * var(--text-scale));
   line-height: 1;
 }
 .photo-nav button:disabled {
@@ -7793,7 +7793,7 @@ button.settings-row {
 .gloss-bubble p {
   margin: 0;
   color: var(--ink);
-  font-size: calc(13px * var(--text-scale));
+  font-size: calc(13px * var(--read-scale));
   line-height: 1.55;
   word-break: keep-all;
 }
@@ -7980,7 +7980,7 @@ button.settings-row {
 .tutorial-hint {
   padding-right: 6px;
   color: var(--green);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 800;
 }
 .tutorial-escape {
@@ -7992,7 +7992,7 @@ button.settings-row {
   padding: 0 14px;
   color: white;
   background: rgba(20, 30, 24, 0.7);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   font-weight: 800;
   cursor: pointer;
 }
@@ -8027,7 +8027,7 @@ button.settings-row {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--text-scale));
   font-weight: 800;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -8038,7 +8038,7 @@ button.settings-row {
   min-height: 32px;
   padding: 0 12px;
   border-radius: 10px;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
   border: 0;
   color: white;
   background: var(--green);
@@ -8048,7 +8048,7 @@ button.settings-row {
 .battle-friend-note {
   margin: -4px 0 8px;
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
   line-height: 1.5;
 }
 
@@ -8056,18 +8056,23 @@ button.settings-row {
 .power-friend-note {
   margin: 12px 0 0;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   line-height: 1.5;
   text-align: center;
 }
 
-/* 글자 크기 설정 (설정 > 글자 크기). 학습 글·퀴즈·낱말 풀이 글자에만 곱해진다 */
+/* 글자 크기 설정 (설정 > 글자 크기)
+   --text-scale: 앱 전체 글자 (작게 1 · 보통 1 · 크게 1.15). 이미 작은 글자가 많아 '작게'는 줄이지 않는다.
+   --read-scale: 학습 글·퀴즈·낱말 풀이 (작게 0.9 · 보통 1 · 크게 1.25).
+   제외: 지도 이름표(--map-label-size), 원형 배지 글자, 25px 이상 아이콘·이모지·큰 숫자 */
 :root {
   --text-scale: 1;
+  --read-scale: 1;
 }
 :root[data-text-size='small'] {
-  --text-scale: 0.9;
+  --read-scale: 0.9;
 }
 :root[data-text-size='large'] {
-  --text-scale: 1.25;
+  --text-scale: 1.15;
+  --read-scale: 1.25;
 }
