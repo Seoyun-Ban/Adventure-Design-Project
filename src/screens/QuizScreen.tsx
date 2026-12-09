@@ -7,26 +7,23 @@ import { useTutorial } from '../hooks/useTutorial'
 import { annotate } from '../lib/glossary'
 import { passScore, type GeneratedQuiz } from '../lib/quizGenerator'
 import { CharacterAvatar } from '../components/CharacterAvatar'
+import { quizReactionState, type QuizReaction } from '../lib/quizReaction'
 import type { AvatarLook, Equipped } from '../types'
 
-/** 퀴즈 속 내 캐릭터의 기분: 기본 · 기뻐함(맞힘) · 아쉬워함(틀림) */
-type Mood = 'idle' | 'happy' | 'sad'
-const MOOD_TEXT: Record<Mood, string> = {
-  idle: '천천히 생각해 봐요!',
-  happy: '맞았어요! 야호!',
-  sad: '아쉬워요, 괜찮아요!',
-}
+/** 기기에서 '움직임 줄이기'를 켰는지 */
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 
 /** 작은 내 캐릭터. 맞히면 폴짝·반짝, 틀리면 고개를 숙인다 (움직임 줄이기에서는 문구만 바뀐다) */
-function QuizMate({ mood, avatar }: { mood: Mood; avatar: Pick<AvatarLook, 'gender' | 'style'> & { equipped: Equipped } }) {
+function QuizMate({ reaction, avatar }: { reaction: QuizReaction; avatar: Pick<AvatarLook, 'gender' | 'style'> & { equipped: Equipped } }) {
   return (
-    <div className={`quiz-mate ${mood}`}>
+    <div className={`quiz-mate ${reaction.mood}`}>
       <p className="quiz-mate-bubble" role="status">
-        {MOOD_TEXT[mood]}
+        {reaction.message}
       </p>
       <div className="quiz-mate-figure">
         <CharacterAvatar className="quiz-mate-avatar" look={avatar} equipped={avatar.equipped} label="나의 캐릭터" />
-        {mood === 'happy' && (
+        {reaction.mood === 'happy' && reaction.motion !== 'static' && (
           <>
             <i className="mate-spark" aria-hidden="true">✦</i>
             <i className="mate-spark" aria-hidden="true">✦</i>
@@ -131,8 +128,7 @@ export function QuizScreen({
   const score = results.filter((result) => result.correct).length
 
   // 고르기 전 처음 틀려 힌트를 본 상태도 아쉬워하는 모습
-  const mood: Mood =
-    selected !== null ? (selected === current.answer ? 'happy' : 'sad') : wrongPick !== null ? 'sad' : 'idle'
+  const reaction = quizReactionState(selected, current.answer, wrongPick, prefersReducedMotion())
 
   const canRetry =current.level === '쉬움' && Boolean(current.hint) && current.options.length > 2
 
@@ -257,8 +253,8 @@ export function QuizScreen({
           <div className="quiz-top">
             <div className="question-badge">문제 {String(index + 1).padStart(2, '0')}</div>
             <QuizMate
-              key={`${index}-${mood}`}
-              mood={mood}
+              key={`${index}-${reaction.stage}-${reaction.mood}`}
+              reaction={reaction}
               avatar={avatar}
             />
           </div>

@@ -8,6 +8,9 @@ export type Tab = 'map' | 'book' | 'avatar' | 'profile'
 export type SubPage = 'main' | 'archive' | 'settings' | 'profile-edit' | 'help' | 'quiz'
 export type Difficulty = '쉬움' | '보통' | '어려움'
 
+/** 글자 크기 설정: 학습 글·퀴즈·낱말 풀이에 적용 (lib/textSize.ts, index.css의 --text-scale) */
+export type TextSize = 'small' | 'normal' | 'large'
+
 export type IconName =
   | 'layers'
   | 'plus'

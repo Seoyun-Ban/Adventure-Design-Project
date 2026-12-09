@@ -2,7 +2,13 @@ import { useState } from 'react'
 import { Icon } from '../components/Icon'
 import { ActionButton } from '../components/ActionButton'
 import { SubpageHeader } from '../components/SubpageHeader'
-import type { Difficulty } from '../types'
+import type { Difficulty, TextSize } from '../types'
+
+const TEXT_SIZES: [TextSize, string][] = [
+  ['small', '작게'],
+  ['normal', '보통'],
+  ['large', '크게'],
+]
 
 // 설정 (내 정보 탭 오른쪽 위 톱니바퀴): 학습 단계, 알림, 개인정보 고치기, 계정
 export function SettingsScreen({
@@ -11,6 +17,8 @@ export function SettingsScreen({
   email,
   difficulty,
   pushEnabled,
+  textSize,
+  onTextSizeChange,
   onDifficultyChange,
   onPushChange,
   onReset,
@@ -24,6 +32,8 @@ export function SettingsScreen({
   email?: string
   difficulty: Difficulty
   pushEnabled: boolean
+  textSize: TextSize
+  onTextSizeChange: (size: TextSize) => void
   onDifficultyChange: (difficulty: Difficulty) => void
   onPushChange: (enabled: boolean) => void
   /** 처음부터 다시 시작하기: 학습 기록·아바타를 처음 상태로 돌리고 로그인 화면부터 다시 */
@@ -57,6 +67,25 @@ export function SettingsScreen({
                 onClick={() => onDifficultyChange(item)}
               >
                 {item}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="settings-row difficulty-setting">
+          <div>
+            <strong>글자 크기</strong>
+            <span>학습 글과 퀴즈의 글자 크기예요.</span>
+          </div>
+          <div className="settings-segments">
+            {TEXT_SIZES.map(([size, label]) => (
+              <button
+                type="button"
+                key={size}
+                className={textSize === size ? 'active' : ''}
+                aria-pressed={textSize === size}
+                onClick={() => onTextSizeChange(size)}
+              >
+                {label}
               </button>
             ))}
           </div>

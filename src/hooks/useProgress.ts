@@ -4,7 +4,16 @@ import { LEAGUE_START } from '../data/battle'
 import { withFriendLevels } from '../lib/battleBalance'
 import { addFriendResult, buildStandings, myRank, playFriendMatch, type Tally } from '../lib/league'
 import { DEMO_VISITED_IDS, findPlace } from '../data/places'
-import type { ArchiveEntry, AvatarLook, Difficulty, Equipped, LearningRecord, SocialProvider } from '../types'
+import { normalizeTextSize } from '../lib/textSize'
+import type {
+  ArchiveEntry,
+  AvatarLook,
+  Difficulty,
+  Equipped,
+  LearningRecord,
+  SocialProvider,
+  TextSize,
+} from '../types'
 
 // 사용자 진행 상황 (학습 기록, 아바타, 설정)
 // '먼저 둘러보기' 사용자를 위해 브라우저(localStorage)에 저장한다.
@@ -32,6 +41,8 @@ export type Progress = {
   /** 최초 튜토리얼 뒤 난이도를 선택했는지 (기존 사용자는 이미 선택한 것으로 간주) */
   difficultySelected: boolean
   pushEnabled: boolean
+  /** 학습 글·퀴즈 글자 크기 (설정에서 바꿈) */
+  textSize: TextSize
   /** 위치 설명 화면에서 고른 것 (on: 위치 켜기, later: 나중에). 위치 자체는 저장하지 않는다 */
   locationChoice?: 'on' | 'later'
   /** 앱 소개 안내를 끝까지 봤거나 건너뛰었는지 (다시는 자동으로 띄우지 않는다) */
@@ -159,6 +170,7 @@ function demoProgress(): Progress {
     defaultDifficulty: '보통',
     difficultySelected: false,
     pushEnabled: true,
+    textSize: 'normal',
     favorites: ['bulguksa'],
     battle: { played: 0, wins: 0, recent: [] },
     league: structuredClone(LEAGUE_START),
@@ -210,6 +222,7 @@ function load(): Progress {
         ...demo,
         ...parsed,
         difficultySelected: parsed.difficultySelected ?? Boolean(parsed.onboarded),
+        textSize: normalizeTextSize(parsed.textSize),
         equipped,
         records,
         history,

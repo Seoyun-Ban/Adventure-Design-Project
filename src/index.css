@@ -4058,13 +4058,13 @@ button {
 .learn-article h2 {
   margin: 9px 0 17px;
   font-family: 'Gowun Batang', serif;
-  font-size: 26px;
+  font-size: calc(26px * var(--text-scale));
   line-height: 1.42;
   letter-spacing: -0.03em;
 }
 .learn-article p {
   color: #556058;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   line-height: 1.85;
   word-break: keep-all;
 }
@@ -4097,7 +4097,7 @@ button {
 .history-note p {
   margin: 0;
   color: #625b4f;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
   line-height: 1.7;
 }
 .learn-article figure {
@@ -4114,12 +4114,12 @@ button {
   margin-top: 8px;
   color: #92978f;
   text-align: center;
-  font-size: 8px;
+  font-size: calc(8px * var(--text-scale));
 }
 .learn-article h3 {
   margin: 26px 0 10px;
   font-family: 'Gowun Batang', serif;
-  font-size: 18px;
+  font-size: calc(18px * var(--text-scale));
 }
 .mini-quiz {
   display: flex;
@@ -4151,13 +4151,13 @@ button {
 .learn-references h4 {
   margin: 0 0 6px;
   color: #92978f;
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
 }
 .learn-references ul {
   margin: 0;
   padding-left: 14px;
   color: #92978f;
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   line-height: 1.7;
 }
 .learn-references a {
@@ -4506,14 +4506,14 @@ button {
 .quiz-body h1 {
   margin: 15px 0 8px;
   font-family: 'Gowun Batang', serif;
-  font-size: 24px;
+  font-size: calc(24px * var(--text-scale));
   line-height: 1.5;
   word-break: keep-all;
 }
 .quiz-body > p {
   margin: 0 0 25px;
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale));
 }
 .answer-list {
   display: flex;
@@ -4552,7 +4552,7 @@ button {
   font-weight: 800;
 }
 .answer-list button strong {
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale));
 }
 .answer-list button i {
   width: 24px;
@@ -4629,12 +4629,12 @@ button {
   font-weight: 800;
 }
 .feedback strong {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale));
 }
 .feedback p {
   margin: 4px 0 0;
   color: var(--ink-soft);
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale));
   line-height: 1.55;
 }
 .quiz-action {
@@ -7793,7 +7793,7 @@ button.settings-row {
 .gloss-bubble p {
   margin: 0;
   color: var(--ink);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale));
   line-height: 1.55;
   word-break: keep-all;
 }
@@ -8059,4 +8059,15 @@ button.settings-row {
   font-size: 11px;
   line-height: 1.5;
   text-align: center;
+}
+
+/* 글자 크기 설정 (설정 > 글자 크기). 학습 글·퀴즈·낱말 풀이 글자에만 곱해진다 */
+:root {
+  --text-scale: 1;
+}
+:root[data-text-size='small'] {
+  --text-scale: 0.9;
+}
+:root[data-text-size='large'] {
+  --text-scale: 1.25;
 }

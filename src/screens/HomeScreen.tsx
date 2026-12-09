@@ -131,6 +131,8 @@ export function HomeScreen({
           }
           difficulty={progress.defaultDifficulty}
           pushEnabled={progress.pushEnabled}
+          textSize={progress.textSize}
+          onTextSizeChange={(textSize) => update({ textSize })}
           onDifficultyChange={(defaultDifficulty) => update({ defaultDifficulty })}
           onPushChange={(pushEnabled) => update({ pushEnabled })}
           onReset={onReset}

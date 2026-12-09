@@ -113,6 +113,11 @@ export default function App() {
     else setTutorialEquipPreview(null)
   }, [tutorial.replaying, progress.equipped])
 
+  // 글자 크기 설정: 맨 위 요소에 적어 두면 index.css의 --text-scale이 바뀐다
+  useEffect(() => {
+    document.documentElement.dataset.textSize = progress.textSize
+  }, [progress.textSize])
+
   // 전에 '위치 켜기'를 골랐으면 앱을 열 때 바로 위치를 받기 시작한다
   useEffect(() => {
     if (progress.locationChoice === 'on') startLocation()
